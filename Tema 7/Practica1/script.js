@@ -3,7 +3,6 @@ que creas caducará en un mes. Si se visita la página más de 10 veces, el cont
 a cero y se borrará la cookie existente.*/
 
 
-// Guarda (o sobrescribe) una cookie que caduca dentro de "exdays" días
 function setCookie(cname, cvalue, exdays) {
     var d = new Date();
     d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
@@ -12,7 +11,6 @@ function setCookie(cname, cvalue, exdays) {
 }
 
 
-// Devuelve el valor de la cookie "cname", o "" si no existe
 function getCookie(cname) {
     var name = cname + "=";
     var ca = document.cookie.split(';');
@@ -29,30 +27,27 @@ function getCookie(cname) {
 }
 
 
-// Borra una cookie: la volvemos a guardar con una fecha ya pasada
 function deleteCookie(cname) {
     document.cookie = cname + "=; expires=Thu, 01 Jan 1970 00:00:01 GMT;path=/";
 }
 
 
-// Se ejecuta cada vez que se carga la página
 function contarVisitas() {
-    var valor = getCookie("visitas"); // texto: "" o "3", "4"...
+    var valor = getCookie("visitas"); 
     var visitas;
 
     if (valor == "") {
-        visitas = 0; // primera vez: no hay cookie
+        visitas = 0; 
     } else {
-        visitas = parseInt(valor); // texto -> número
+        visitas = parseInt(valor); 
     }
 
-    visitas++; // sumamos esta visita
+    visitas++; 
 
     if (visitas > 10) {
-        deleteCookie("visitas"); // más de 10: borramos la cookie
-        visitas = 0; // y el contador vuelve a cero
+        deleteCookie("visitas"); 
     } else {
-        setCookie("visitas", visitas, 30); // guardamos con caducidad de 1 mes
+        setCookie("visitas", visitas, 30); 
     }
 
     document.getElementById("contador").textContent = visitas;
