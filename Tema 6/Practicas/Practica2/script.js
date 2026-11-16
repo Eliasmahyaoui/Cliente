@@ -11,19 +11,19 @@ El botón de enviar no funcionará si las validaciones no son correctas (ponedlo
 no sean correctas).*/
 
 
-
-
 //Cogemos los ids del formulario 
 let email = document.getElementById("email");
 let password = document.getElementById("password");
 let boton = document.getElementById("boton");
 let mensaje = document.getElementById("mensaje");
 
+
+
 //creamos la funcion con el evento blur
 
 function validarEmail() {
 
-    const regex = /^[a-z]{4}@[a-z]{4}.[a-z]{4}$/;
+    const regex = /^[a-z]{4}@[a-z]{4}\.{1}[a-z]{4}$/;
 
     if (regex.test(email.value)) {
         return true;
