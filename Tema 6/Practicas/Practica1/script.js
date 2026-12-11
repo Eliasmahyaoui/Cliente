@@ -9,7 +9,7 @@ let imagen = document.getElementById("imagen");
 
 function cambiarColor(evento) {
 
-    if (evento.type === "keypress" && evento.key === "b" && evento.ctrlKey) {
+    if (evento.type === "keydown" && evento.key === "b" && evento.ctrlKey) {
         let random= Math.floor(Math.random()*100);
         imagen.style.backgroundImage = "URL(https://picsum.photos/id/" + random + "/1000/1000)";
     }
@@ -17,4 +17,4 @@ function cambiarColor(evento) {
 
 }
 
-document.addEventListener("keypress", cambiarColor);
+document.addEventListener("kewydown", cambiarColor);
